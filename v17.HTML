@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V17💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    text-align:center;
+    overflow-x:hidden;
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* Background change animation */
+body.loveMode{
+    background:linear-gradient(135deg,#ff4e50,#ffb199,#ff6a88,#f1e6e8);
+    background-size:400% 400%;
+    animation:bgMove 5s infinite alternate;
+}
+
+@keyframes bgMove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+#countdown{
+    background:rgba(255,255,255,0.25);
+    padding:10px 20px;
+    border-radius:30px;
+    margin-bottom:15px;
+}
+h1{
+    font-size:2.2rem;
+    text-shadow:2px 2px 6px #ff0033;
+}
+#typedText{
+    display:none;
+    font-size:1.8rem;
+    max-width:90%;
+    line-height:1.8;
+    margin-top:30px;
+}
+.letter{
+    opacity:0;
+    animation:fadeIn 0.8s forwards;
+}
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(5px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Buttons */
+button{
+    padding:10px 30px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    position:absolute;
+    transition:0.2s;
+}
+#yesBtn{ background:#ff4d6d; color:white; left:40%; top:70%; }
+#noBtn{ background:#444; color:white; left:55%; top:70%; }
+
+/* Image section */
+#imageSection{
+    display:none;
+    padding:50px 20px;
+}
+#imageSection img{
+    width:90%;
+    max-width:300px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.6);
+    margin:20px;
+}
+
+/* Gift Section */
+#giftSection{
+    display:none;
+    padding:50px 20px;
+}
+
+.giftContainer{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:40px;
+    margin-top:30px;
+}
+
+/* Beautiful Gift Boxes */
+.giftBox{
+    width:120px;
+    height:120px;
+    background:linear-gradient(145deg,#ff4d6d,#ff1e4d);
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.giftBox p{
+    font-size:16px;
+    margin-top:5px;
+}
+
+.giftBox:hover{
+    transform:scale(1.15) rotate(5deg);
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+
+#giftDisplay img, #giftDisplay video{
+    width:90%;
+    max-width:400px;
+    border-radius:20px;
+    box-shadow:0 0 20px white;
+}
+
+.backBtn{
+    position:static;
+    margin-bottom:20px;
+    padding:10px 20px;
+    border-radius:20px;
+    background:white;
+    color:#ff1e4d;
+    font-size:18px;
+}
+
+/* Effects */
+.heart,.petal,.sparkle{
+    position:fixed;
+    pointer-events:none;
+}
+.heart{bottom:-20px;animation:float 6s linear forwards;}
+@keyframes float{
+    to{transform:translateY(-110vh) scale(1.6);opacity:0}
+}
+.petal{top:-20px;animation:fall linear forwards;}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+.sparkle{animation:spark 1s linear forwards;}
+@keyframes spark{
+    to{opacity:0;transform:scale(2)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="countdown"></div>
+    <h1 id="question">Will you be my Valentine? 💘</h1>
+    <div id="typedText"></div>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<!-- Image Section -->
+<div id="imageSection">
+    <h1>💖 I JUST Wanna Be Yours 💖</h1>
+    <img src="https://media.tenor.com/EVChef0SX38AAAAM/tkthao219-bubududu.gif">
+    <img src="https://media.tenor.com/4KuYDtel090AAAAm/love-you-mimi.webp">
+    <img src="https://www.gif-vif.com/trending/cartoon-bear-love-you-jkyqq3qflt5ydpwn.gif">
+</div>
+
+<!-- Gift Section -->
+<div id="giftSection">
+    <h1>🎁 Choose Your Surprise 🎁</h1>
+
+    <!-- 3 Gift Boxes -->
+    <div id="gifts" class="giftContainer">
+        <div class="giftBox" onclick="openGift(1)">🎁<p>Gift 1</p></div>
+        <div class="giftBox" onclick="openGift(2)">🎁<p>Gift 2</p></div>
+        <div class="giftBox" onclick="openGift(3)">🎁<p>Gift 3</p></div>
+    </div>
+
+    <!-- Gift Content -->
+    <div id="giftContent" style="display:none;">
+        <button class="backBtn" onclick="goBack()">⬅ Back</button>
+        <div id="giftDisplay"></div>
+    </div>
+</div>
+
+
+<audio id="bgMusic" loop>
+    <source src="i_wanna_be_yours.mp3">
+</audio>
+
+<script>
+
+// Countdown
+const countdown=document.getElementById("countdown");
+const target=new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+    const now=Date.now();
+    const d=target-now;
+    if(d<0){ countdown.innerHTML="💖 Happy Valentine’s Day 💖"; return;}
+    const days=Math.floor(d/(1000*60*60*24));
+    const hrs=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    const min=Math.floor((d%(1000*60*60))/(1000*60));
+    const sec=Math.floor((d%(1000*60))/1000);
+    countdown.innerHTML=`⏳ ${days}d ${hrs}h ${min}m ${sec}s`;
+},1000);
+
+// NO button escape
+const msgs=["Hey 😜","caught me! 😂","Click YES 💖","I know it 😏","Nice try 😎","Ding 💖"];
+noBtn.onmouseover=()=>{
+    noBtn.style.left=Math.random()*80+"vw";
+    noBtn.style.top=Math.random()*80+"vh";
+    question.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+};
+
+// Message typing
+const message=`I Love You ❤️
+Happy Valentine’s Day 💕
+You make my world brighter every single day ✨
+i thought it was a cring words but!!
+Believe me... I really like you damm so much 💌`;
+
+function showMessageSlowly(){
+    typedText.style.display="block";
+    typedText.innerHTML="";
+    let index=0;
+
+    function addLetter(){
+        if(index < message.length){
+            if(message[index]==="\n"){
+                typedText.appendChild(document.createElement("br"));
+            }else{
+                const span=document.createElement("span");
+                span.className="letter";
+                span.textContent=message[index];
+                typedText.appendChild(span);
+            }
+            index++;
+            setTimeout(addLetter,120);
+        }else{
+            setTimeout(()=>{
+                imageSection.style.display="block";
+                imageSection.scrollIntoView({behavior:"smooth"});
+                setTimeout(()=>{
+                    giftSection.style.display="block";
+                    giftSection.scrollIntoView({behavior:"smooth"});
+                },3000);
+            },1500);
+        }
+    }
+    addLetter();
+}
+
+// Hearts
+function heart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=20+Math.random()*30+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+
+// 💥 Heart explosion
+function boom(x,y){
+    for(let i=0;i<20;i++){
+        const h=document.createElement("div");
+        h.innerHTML="💗";
+        h.style.position="fixed";
+        h.style.left=x+"px";
+        h.style.top=y+"px";
+        h.style.transition="1s";
+        document.body.appendChild(h);
+        setTimeout(()=>{
+            h.style.left=x+(Math.random()*200-100)+"px";
+            h.style.top=y+(Math.random()*200-100)+"px";
+            h.style.opacity=0;
+        },50);
+        setTimeout(()=>h.remove(),1200);
+    }
+}
+
+// YES click
+yesBtn.onclick=e=>{
+    document.body.classList.add("loveMode");
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+    question.style.display="none";
+
+    
+    bgMusic.play();
+    boom(e.clientX,e.clientY);
+    setInterval(heart,300);
+    showMessageSlowly();
+};
+
+// Gift Logic
+function openGift(num){
+    gifts.style.display="none";
+    giftContent.style.display="block";
+    giftDisplay.innerHTML="";
+
+    if(num===1){
+        giftDisplay.innerHTML=`<img src="InShot_20260212_154310779.jpg">`;
+    }
+    if(num===2){
+        giftDisplay.innerHTML=`<img src="InShot_20260212_154334813.jpg">`;
+    }
+    if(num===3){
+        giftDisplay.innerHTML=`
+        <video id="loveVideo" controls autoplay>
+            <source src="InShot_20260212_152502274.mp4" type="video/mp4">
+        </video>`;
+        bgMusic.pause();
+        const video=document.getElementById("loveVideo");
+        video.onended=()=>bgMusic.play();
+    }
+}
+
+function goBack(){
+    giftContent.style.display="none";
+    gifts.style.display="flex";
+    giftDisplay.innerHTML="";
+    bgMusic.play();
+}
+
+
+
+// 🌸 Petals
+setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),8000);
+},450);
+
+// ✨ Sparkles
+document.onmousemove=e=>{
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+    s.style.left=e.clientX+"px";
+    s.style.top=e.clientY+"px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),800);
+};
+
+
+
+</script>
+</body>
+</html>
